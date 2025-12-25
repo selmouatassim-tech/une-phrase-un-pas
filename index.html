@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Une phrase, un pas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6fb;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+
+.app {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #555;
+  font-size: 0.95em;
+  margin-bottom: 25px;
+}
+
+.phrase-box {
+  background: #eef2ff;
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.phrase {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #3f51b5;
+  margin-top: 10px;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 18px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 6px;
+  padding: 8px;
+  font-size: 1em;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  font-size: 1em;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4338ca;
+}
+
+.bilan {
+  display: none;
+  margin-top: 30px;
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+footer {
+  margin-top: 35px;
+  text-align: right;
+  font-size: 0.8em;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <h1>Une phrase, un pas</h1>
+  <div class="subtitle">
+    Rituel d’écriture courte – stabiliser la phrase comme unité de pensée
+  </div>
+
+  <div class="phrase-box">
+    <strong>Phrase travaillée :</strong>
+    <div class="phrase" id="phrase"></div>
+  </div>
+
+  <label>1. Reformule cette phrase avec tes propres mots.</label>
+  <textarea id="rep1"></textarea>
+
+  <label>2. Précise cette phrase (ajoute un détail utile).</label>
+  <textarea id="rep2"></textarea>
+
+  <label>3. Justifie cette phrase.</label>
+  <textarea id="rep3"></textarea>
+
+  <label>4. Explique cette phrase à quelqu’un d’autre.</label>
+  <textarea id="rep4"></textarea>
+
+  <label>5. Relie cette phrase à un texte ou une situation vue en classe.</label>
+  <textarea id="rep5"></textarea>
+
+  <button onclick="voirBilan()">Voir mon bilan</button>
+  <button onclick="telechargerBilan()">Télécharger le bilan</button>
+
+  <div class="bilan" id="bilan"></div>
+
+  <footer>© Elmouatassim – 2025</footer>
+</div>
+
+<script>
+const phrases = [
+  // Phrases factuelles
+  "Le personnage agit par peur.",
+  "Le texte présente une situation de conflit.",
+  "Le personnage prend une décision importante.",
+  "Cette scène se déroule à la fin du récit.",
+  "Le narrateur décrit les actions du personnage.",
+  "Le personnage est isolé à ce moment du récit.",
+  "L’action se passe dans un lieu fermé.",
+  "Le récit met en scène un affrontement.",
+  "Cette phrase décrit une réaction.",
+  "Le texte raconte un événement marquant.",
+
+  // Phrases explicatives
+  "Le personnage agit ainsi parce qu’il se sent menacé.",
+  "Cette action provoque un changement dans le récit.",
+  "Le choix du personnage entraîne des conséquences.",
+  "Cette réaction est due à une émotion forte.",
+  "Le comportement du personnage s’explique par la situation.",
+  "Le personnage hésite car il doute.",
+  "Cette scène permet de comprendre le conflit.",
+  "L’action du personnage répond à un problème.",
+  "Cette phrase explique une cause.",
+  "Le texte montre pourquoi le personnage agit de cette façon.",
+
+  // Phrases interprétatives
+  "Ce comportement peut être interprété comme une fuite.",
+  "Cette scène symbolise une rupture.",
+  "Le personnage semble partagé entre deux sentiments.",
+  "Cette action peut être comprise comme un choix difficile.",
+  "Le texte suggère une tension intérieure.",
+  "Cette réaction révèle la fragilité du personnage.",
+  "Le personnage paraît dépassé par la situation.",
+  "Cette scène peut représenter une injustice.",
+  "Le texte laisse entendre une évolution du personnage.",
+  "Cette phrase peut avoir un sens symbolique.",
+
+  // Phrases scolaires
+  "Cette phrase montre que le personnage évolue.",
+  "On peut comprendre que cette action est décisive.",
+  "Ce passage met en évidence un enjeu important.",
+  "Cette phrase souligne un élément essentiel du récit.",
+  "Le texte insiste sur un moment clé.",
+  "Cette action révèle un aspect du personnage.",
+  "Ce passage permet de mieux comprendre le personnage.",
+  "Cette phrase joue un rôle important dans le texte.",
+  "Le texte met en avant une difficulté.",
+  "Cette scène marque un tournant dans le récit."
+];
+
+const phraseActuelle = phrases[Math.floor(Math.random() * phrases.length)];
+document.getElementById("phrase").textContent = phraseActuelle;
+
+function voirBilan() {
+  const bilan = document.getElementById("bilan");
+  bilan.innerHTML = `
+    <h2>Bilan d’écriture</h2>
+    <p><strong>Phrase travaillée :</strong> ${phraseActuelle}</p>
+    <p><strong>Reformulation :</strong> ${rep1.value}</p>
+    <p><strong>Précision :</strong> ${rep2.value}</p>
+    <p><strong>Justification :</strong> ${rep3.value}</p>
+    <p><strong>Explication :</strong> ${rep4.value}</p>
+    <p><strong>Lien avec la classe :</strong> ${rep5.value}</p>
+  `;
+  bilan.style.display = "block";
+}
+
+function telechargerBilan() {
+  const texte = `
+Bilan d’écriture – Une phrase, un pas
+
+Phrase travaillée :
+${phraseActuelle}
+
+1. Reformulation :
+${rep1.value}
+
+2. Précision :
+${rep2.value}
+
+3. Justification :
+${rep3.value}
+
+4. Explication :
+${rep4.value}
+
+5. Lien avec la classe :
+${rep5.value}
+`;
+
+  const blob = new Blob([texte], { type: "text/plain;charset=utf-8" });
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(blob);
+  lien.download = "bilan_une_phrase_un_pas.txt";
+  lien.click();
+}
+</script>
+
+</body>
+</html>
